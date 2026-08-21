@@ -1,4 +1,4 @@
-export const YOUR_NAME = "NITIN PUROHTI";
+export const YOUR_NAME = "NITIN PUROHIT";
 export const YOUR_ROLE = "FRONTEND DEVELOPER";
 export const YOUR_LOCATION = "JAIPUR, IN";
 export const YOUR_EMAIL = "nitinpurohit412@gmail.com";
