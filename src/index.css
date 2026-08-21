@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Base ===== */
+:root {
+  --bg: #F5F2EA;
+  --text: #1A1A1A;
+  --silver: #C0C0C0;
+  --accent: #2563EB;
+  --accent-dark: #1E40AF;
+  --border: #1A1A1A;
+  --muted: #8A8A8A;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none; /* hidden on desktop, shown on mobile */
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 768px) {
+  body { cursor: auto; }
+}
+
+/* ===== Custom Cursor ===== */
+#cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.15s, height 0.15s, background 0.2s;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, height 0.25s, border-color 0.2s, background 0.2s;
+}
+#cursor-ring.hovering,
+#cursor-dot.hovering {
+  width: 52px;
+  height: 52px;
+  border-color: var(--accent);
+  background: rgba(37, 99, 235, 0.08);
+}
+#cursor-ring.clicking {
+  width: 24px;
+  height: 24px;
+  border-color: var(--accent-dark);
+}
+#cursor-dot.hovering { width: 4px; height: 4px; background: var(--accent-dark); }
+
+/* ===== Pixel Corners ===== */
+.pixel-corners {
+  clip-path: polygon(0px 4px, 4px 4px, 4px 0px, calc(100% - 4px) 0px, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0px calc(100% - 4px));
+}
+.pixel-corners-sm {
+  clip-path: polygon(0px 2px, 2px 2px, 2px 0px, calc(100% - 2px) 0px, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0px calc(100% - 2px));
+}
+
+/* ===== Scanlines Overlay ===== */
+.scanlines::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(26,26,26,0.015) 2px, rgba(26,26,26,0.015) 4px);
+  z-index: 99990;
+}
+@media (max-width: 768px) { .scanlines::before { display: none; } }
+
+/* ===== Loading Bar ===== */
+.loading-bar {
+  animation: loadFill 3s ease-in-out forwards;
+}
+@keyframes loadFill {
+  0% { width: 0%; }
+  60% { width: 85%; }
+  80% { width: 95%; }
+  100% { width: 100%; }
+}
+
+/* ===== Project Row Hover ===== */
+.project-row {
+  transition: background 0.2s ease, padding 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+.project-row:hover {
+  background: rgba(37,99,235,0.04);
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+}
+.project-row .project-preview {
+  opacity: 0;
+  transform: translateX(20px) scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+.project-row:hover .project-preview {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* ===== Module Expand ===== */
+.module-item .module-description {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease;
+}
+.module-item:hover .module-description,
+.module-item.active .module-description {
+  max-height: 100px;
+  opacity: 1;
+}
+
+/* ===== Experiment Animations ===== */
+@keyframes floatShape { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-10px) rotate(5deg)} }
+@keyframes distortText { 0%,100%{transform:skewX(0) scaleX(1)} 25%{transform:skewX(-8deg) scaleX(1.05)} 75%{transform:skewX(6deg) scaleX(0.95)} }
+@keyframes scrollNumber { 0%{transform:translateY(0)} 100%{transform:translateY(-50%)} }
+@keyframes pixelShift { 0%,100%{transform:translate(0,0)} 25%{transform:translate(1px,-1px)} 50%{transform:translate(-1px,1px)} 75%{transform:translate(1px,1px)} }
+
+/* ===== Status Dot Pulse ===== */
+.status-dot-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(16,185,129,0.5); }
+  50% { opacity:0.7; box-shadow:0 0 0 6px rgba(16,185,129,0); }
+}
+
+/* ===== Magnetic Button ===== */
+.magnetic-btn {
+  transition: transform 0.2s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform;
+}
+
+/* ===== Window Modal ===== */
+.project-window-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,26,26,0.5);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.project-window {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: 16px 16px 0px 0px rgba(26,26,26,0.8);
+  max-width: 720px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+@media (max-width: 768px) {
+  .project-window { box-shadow: 8px 8px 0px 0px rgba(26,26,26,0.8); width: 95%; }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--silver); border:1px solid var(--border); }
+::-webkit-scrollbar-thumb { background: var(--charcoal); border:1px solid var(--border); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ===== Selection ===== */
+::selection { background: var(--accent); color: white; }
