@@ -17,7 +17,7 @@ export default function Work({ onOpenProject }) {
         >
           <div>
             <div className="font-mono text-xs md:text-sm text-gray-muted mb-2">
-              /HOME/ARJUN/PROJECTS
+              /HOME/NITIN/PROJECTS
             </div>
             <h2 className="font-display font-extrabold text-3xl md:text-5xl tracking-tight">
               PROJECT DIRECTORY

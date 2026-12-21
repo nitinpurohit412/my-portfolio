@@ -59,15 +59,15 @@ export default function About() {
               </div>
               <div className="flex justify-between border-b border-charcoal/5 pb-2">
                 <span className="text-gray-muted">SPECIALTY:</span>
-                <span className="font-bold text-cobalt">UI + INTERACTION + CODE</span>
+                <span className="font-bold text-cobalt">FULL-STACK WEB DEVELOPMENT</span>
               </div>
               <div className="flex justify-between border-b border-charcoal/5 pb-2">
                 <span className="text-gray-muted">STATUS:</span>
-                <span className="font-bold text-green-600">AVAILABLE</span>
+                <span className="font-bold text-green-600">OPEN TO OPPORTUNITIES</span>
               </div>
               <div className="flex justify-between pb-2">
                 <span className="text-gray-muted">CURRENTLY:</span>
-                <span className="font-bold">BUILDING COOL THINGS</span>
+                <span className="font-bold">BUILDING WEB APPLICATIONS</span>
               </div>
             </div>
           </motion.div>
@@ -81,10 +81,10 @@ export default function About() {
               transition={{ delay: 0.2 }}
             >
               <p className="font-sans text-lg md:text-xl lg:text-2xl leading-relaxed max-w-xl">
-                I'm a creative developer obsessed with the intersection of <strong>design, technology, and human behavior</strong>. My work lives in the space between visual elegance and technical precision.
+                  I'm a full-stack developer passionate about building useful digital products through clean code, thoughtful design, and modern web technologies.
               </p>
               <p className="text-base md:text-lg text-gray-muted mt-4 max-w-xl">
-                With a background spanning design studios and tech startups, I approach every project as a system to be designed — not just a screen to be filled.
+                  I work across the frontend and backend, turning ideas into responsive interfaces, scalable APIs, and functional web applications. I enjoy solving technical problems, exploring new technologies, and building products that create meaningful experiences.
               </p>
             </motion.div>
 
@@ -96,7 +96,7 @@ export default function About() {
               className="border-l-4 border-cobalt pl-5 md:pl-8 py-2"
             >
               <p className="font-display font-extrabold text-2xl md:text-4xl lg:text-5xl tracking-tight leading-tight">
-                "GOOD DESIGN SHOULD MAKE PEOPLE STOP FOR A SECOND."
+                "I believe great software is built where thoughtful engineering meets meaningful user experiences."
               </p>
             </motion.blockquote>
 
@@ -107,7 +107,7 @@ export default function About() {
               transition={{ delay: 0.4 }}
               className="flex flex-wrap gap-2"
             >
-              {["INTERACTION", "TYPOGRAPHY", "MOTION", "SYSTEMS", "CODE", "PLAY"].map((tag) => (
+              {["JAVASCRIPT #REACT #NODEJS #MONGODB #FULLSTACK #BUILDING"].map((tag) => (
                 <span key={tag} className="tech-tag">#{tag}</span>
               ))}
             </motion.div>

@@ -65,11 +65,11 @@ export default function Hero() {
         {/* Technical labels */}
         <div className="absolute -top-6 left-0 md:left-4 font-mono text-[10px] md:text-xs text-gray-muted"
           style={{ transform: `translate(${parallaxX * 0.3}px, ${parallaxY * 0.3}px)` }}>
-          [ CREATIVE DEVELOPER ]
+          [ FULL-STACK DEVELOPER ]
         </div>
         <div className="absolute top-12 right-0 md:right-8 font-mono text-[10px] md:text-xs text-gray-muted"
           style={{ transform: `translate(${parallaxX2 * 0.3}px, ${parallaxY2 * 0.3}px)` }}>
-          [ UI / UX ]
+          [ JAVASCRIPT / REACT / NODE.JS / MONGODB ]
         </div>
         <div className="absolute bottom-16 left-0 md:left-12 font-mono text-[10px] md:text-xs text-gray-muted"
           style={{ transform: `translate(${parallaxX * 0.25}px, ${parallaxY * 0.25}px)` }}>
@@ -86,7 +86,7 @@ export default function Hero() {
             className="block"
             style={{ transform: `translate(${parallaxX}px, ${parallaxY}px)` }}
           >
-            DESIGNING
+            BUILDING
           </motion.span>
           <motion.span
             className="block"
@@ -98,7 +98,7 @@ export default function Hero() {
             className="block text-cobalt"
             style={{ transform: `translate(${parallaxX * 0.6}px, ${parallaxY * 0.6}px)` }}
           >
-            THINGS.
+            PRODUCTS.
           </motion.span>
         </h1>
 

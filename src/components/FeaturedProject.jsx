@@ -33,7 +33,7 @@ export default function FeaturedProject({ onOpenProject }) {
                 {featured.name}
               </div>
               <div className="font-mono text-xs md:text-sm text-silver tracking-widest">
-                DIGITAL EXPERIENCE PLATFORM
+                	RBAC MODEL ACCESS MANAGEMENT
               </div>
               <div className="mt-6 flex items-center justify-center gap-3">
                 {[0,1,2].map((i) => (
@@ -60,7 +60,7 @@ export default function FeaturedProject({ onOpenProject }) {
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-muted">ROLE:</span>
-                <span className="font-bold">DESIGN + DEVELOPMENT</span>
+                <span className="font-bold">FULL-STACK DEVELOPMENT</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-muted">YEAR:</span>
