@@ -5,6 +5,20 @@ import { useState } from "react";
 export default function Contact() {
   const [hovered, setHovered] = useState(false);
 
+  const handleEmailClick = (e) => {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (!isMobile) {
+      e.preventDefault();
+
+      window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${YOUR_EMAIL}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -45,6 +59,7 @@ export default function Contact() {
             <div className="text-gray-muted text-[10px] mb-1">EMAIL:</div>
             <a
               href={`mailto:${YOUR_EMAIL}`}
+              onClick={handleEmailClick}
               className="text-ivory hover:text-cobalt font-bold"
             >
               {YOUR_EMAIL}
@@ -82,13 +97,7 @@ export default function Contact() {
           }`}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          onClick={() =>
-            window.open(
-              `https://mail.google.com/mail/?view=cm&fs=1&to=${YOUR_EMAIL}&su=Project%20Enquiry`,
-              "_blank",
-              "noopener,noreferrer",
-            )
-          }
+          onClick={(e) => handleEmailClick(e, "Project Enquiry")}
         >
           <span className={hovered ? "animate-spin" : ""}>▶</span>[
           START_PROJECT.exe ]

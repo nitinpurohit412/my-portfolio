@@ -25,7 +25,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between h-14 md:h-16">
-        <a href="#top" className="flex items-center gap-2 flex-shrink-0">
+        <a className="flex items-center gap-2 flex-shrink-0">
           <span className="font-display font-extrabold text-lg md:text-xl tracking-super-tight text-charcoal">
             NITIN<span className="text-cobalt">.</span>OS
           </span>

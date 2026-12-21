@@ -63,11 +63,11 @@ export default function Hero() {
 
       <div className="max-w-[1400px] mx-auto w-full relative z-10">
         {/* Technical labels */}
-        <div className="absolute -top-6 left-0 md:left-4 font-mono text-[10px] md:text-xs text-gray-muted"
+        <div className="hidden -top-6 left-0 md:block font-mono text-[10px] md:text-xs text-gray-muted"
           style={{ transform: `translate(${parallaxX * 0.3}px, ${parallaxY * 0.3}px)` }}>
           [ FULL-STACK DEVELOPER ]
         </div>
-        <div className="absolute top-12 right-0 md:right-8 font-mono text-[10px] md:text-xs text-gray-muted"
+        <div className="hidden md:block absolute top-12 right-0 md:right-8 font-mono text-[10px] md:text-xs text-gray-muted"
           style={{ transform: `translate(${parallaxX2 * 0.3}px, ${parallaxY2 * 0.3}px)` }}>
           [ JAVASCRIPT / REACT / NODE.JS / MONGODB ]
         </div>
@@ -75,7 +75,7 @@ export default function Hero() {
           style={{ transform: `translate(${parallaxX * 0.25}px, ${parallaxY * 0.25}px)` }}>
           [ BASED IN {YOUR_LOCATION} ]
         </div>
-        <div className="absolute bottom-20 right-4 md:right-16 font-mono text-[10px] md:text-xs text-gray-muted"
+        <div className="hidden md:block absolute bottom-20 right-4 md:right-16 font-mono text-[10px] md:text-xs text-gray-muted"
           style={{ transform: `translate(${parallaxX2 * 0.25}px, ${parallaxY2 * 0.25}px)` }}>
           [ BUILD 2026.08 ]
         </div>
