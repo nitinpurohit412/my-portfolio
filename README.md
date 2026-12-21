@@ -54,13 +54,13 @@ A role-based model access management system built around secure access control.
 Clone the repository:
 
 ```bash
-git clone https://github.com/nitinpurohit412/Portfolio-1
+git clone https://github.com/nitinpurohit412/my-portfolio
 ```
 
 Navigate into the project:
 
 ```bash
-cd Portfolio-1
+cd my-portfolio
 ```
 
 Install dependencies:
