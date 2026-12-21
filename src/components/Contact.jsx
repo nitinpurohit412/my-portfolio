@@ -5,14 +5,14 @@ import { useState } from "react";
 export default function Contact() {
   const [hovered, setHovered] = useState(false);
 
-  const handleEmailClick = (e) => {
+  const handleClickEmail = (e, subject = "") => {
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    if (!isMobile) {
-      e.preventDefault();
-
+    if (isMobile) {
+      window.location.href = `mailto:${YOUR_EMAIL}?subject=${encodeURIComponent(subject)}`;
+    } else {
       window.open(
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${YOUR_EMAIL}`,
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(YOUR_EMAIL)}&su=${encodeURIComponent(subject)}`,
         "_blank",
         "noopener,noreferrer",
       );
@@ -59,7 +59,7 @@ export default function Contact() {
             <div className="text-gray-muted text-[10px] mb-1">EMAIL:</div>
             <a
               href={`mailto:${YOUR_EMAIL}`}
-              onClick={handleEmailClick}
+              onClick={(e) => handleClickEmail(e)}
               className="text-ivory hover:text-cobalt font-bold"
             >
               {YOUR_EMAIL}
@@ -97,7 +97,7 @@ export default function Contact() {
           }`}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          onClick={(e) => handleEmailClick(e, "Project Enquiry")}
+          onClick={(e) => handleClickEmail(e, "Project Enquiry")}
         >
           <span className={hovered ? "animate-spin" : ""}>▶</span>[
           START_PROJECT.exe ]
