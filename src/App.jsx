@@ -5,7 +5,6 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Work from "./components/Work";
 import FeaturedProject from "./components/FeaturedProject";
-import Lab from "./components/Lab";
 import Skills from "./components/Skills";
 import Services from "./components/Services";
 import Contact from "./components/Contact";
@@ -53,7 +52,6 @@ export default function App() {
         <About />
         <Work onOpenProject={handleOpenProject} />
         <FeaturedProject onOpenProject={handleOpenProject} />
-        <Lab />
         <Skills />
         <Services />
         <Contact />

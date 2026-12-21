@@ -61,14 +61,6 @@ export const PROJECTS = [
   },
 ];
 
-export const EXPERIMENTS = [
-  { id: "01", title: "CURSOR STUDY", desc: "A deep dive into custom cursor physics and spring dynamics.", emoji: "◎" },
-  { id: "02", title: "TYPOGRAPHY ENGINE", desc: "Generative type that responds to keyboard velocity.", emoji: "¶" },
-  { id: "03", title: "GENERATIVE POSTER", desc: "Algorithmic poster generator using seeded randomness.", emoji: "▚" },
-  { id: "04", title: "CSS TOY", desc: "Pure CSS 3D experiments with perspective transforms.", emoji: "◈" },
-  { id: "05", title: "INTERACTION TEST", desc: "Micro-interaction playground with spring physics.", emoji: "↯" },
-  { id: "06", title: "RANDOM MACHINE", desc: "A machine that generates random design briefs.", emoji: "⚄" },
-];
 
 export const MODULES = [
   { id: "01", title: "Frontend Development", desc: "Building responsive, interactive, and user-friendly interfaces using React, Next.js, and modern CSS.." },
@@ -77,16 +69,36 @@ export const MODULES = [
   { id: "04", title: "Full-Stack Development", desc: "Connecting frontend and backend technologies to build complete, functional web applications." },
 ];
 
-export const SKILL_BARS = [
-  { label: "DESIGN", width: "100%" },
-  { label: "FRONTEND", width: "92%" },
-  { label: "MOTION", width: "78%" },
-  { label: "CREATIVE CODE", width: "88%" },
+// export const SKILL_BARS = [
+//   { label: "FRONTEND DEVELOPMENT", width: "100%" },
+//   { label: "BACKEND DEVELOPMENT", width: "92%" },
+//   { label: "DATABASE & APPLICATION DEVELOPMENT", width: "78%" },
+//   { label: "AUTHENTICATION & AUTHORIZATION",  },
+// ];
+
+ export const SKILL_AREAS = [
+  {
+    label: "FRONTEND DEVELOPMENT",
+    description: "Building responsive interfaces using React, Next.js, and Tailwind CSS."
+  },
+  {
+    label: "BACKEND DEVELOPMENT",
+    description: "Developing server-side applications and REST APIs using Node.js and Express.js."
+  },
+  {
+    label: "DATABASE MANAGEMENT",
+    description: "Managing application data using MongoDB and Mongoose."
+  },
+  {
+    label: "AUTHENTICATION & AUTHORIZATION",
+    description: "Implementing JWT authentication, protected routes, and role-based access control."
+  }
 ];
 
 export const TECH_STACK = ["HTML5",
   "CSS3",
   "JavaScript",
+  "TypeScript",
   "React.js",
   "Next.js",
   "Redux Toolkit",

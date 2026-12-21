@@ -6,7 +6,10 @@ export default function Contact() {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <section id="contact" className="py-20 md:py-32 px-4 md:px-6 lg:px-8 border-t border-charcoal/10 bg-charcoal text-ivory">
+    <section
+      id="contact"
+      className="py-20 md:py-32 px-4 md:px-6 lg:px-8 border-t border-charcoal/10 bg-charcoal text-ivory"
+    >
       <div className="max-w-[1000px] mx-auto text-center">
         <motion.div
           initial={{ opacity: 0 }}
@@ -24,7 +27,11 @@ export default function Contact() {
           transition={{ delay: 0.1 }}
           className="font-display font-extrabold text-5xl md:text-7xl lg:text-8xl tracking-super-tight leading-tight mb-8 md:mb-12"
         >
-          READY TO<br />START<br />SOMETHING<span className="text-cobalt">?</span>
+          READY TO
+          <br />
+          START
+          <br />
+          SOMETHING<span className="text-cobalt">?</span>
         </motion.h2>
 
         <motion.div
@@ -36,7 +43,12 @@ export default function Contact() {
         >
           <div className="text-left">
             <div className="text-gray-muted text-[10px] mb-1">EMAIL:</div>
-            <a href={`mailto:${YOUR_EMAIL}`} className="text-ivory hover:text-cobalt font-bold">{YOUR_EMAIL}</a>
+            <a
+              href={`mailto:${YOUR_EMAIL}`}
+              className="text-ivory hover:text-cobalt font-bold"
+            >
+              {YOUR_EMAIL}
+            </a>
           </div>
           <div className="text-left">
             <div className="text-gray-muted text-[10px] mb-1">LOCATION:</div>
@@ -46,7 +58,11 @@ export default function Contact() {
             <div className="text-gray-muted text-[10px] mb-1">SOCIAL:</div>
             <div className="flex gap-3">
               {YOUR_SOCIALS.map((social) => (
-                <a key={social.label} href={social.url} className="hover:text-cobalt border-b border-ivory/30 hover:border-cobalt">
+                <a
+                  key={social.label}
+                  href={social.url}
+                  className="hover:text-cobalt border-b border-ivory/30 hover:border-cobalt"
+                >
                   {social.label}
                 </a>
               ))}
@@ -61,18 +77,24 @@ export default function Contact() {
           transition={{ delay: 0.3 }}
           className={`magnetic-btn inline-flex items-center gap-3 border-2 px-8 md:px-12 py-4 md:py-5 font-mono text-sm md:text-base tracking-widest font-bold transition-all duration-200 ${
             hovered
-              ? 'bg-cobalt border-cobalt text-white shadow-pixel-lg scale-105'
-              : 'bg-ivory border-ivory text-charcoal hover:bg-cobalt hover:border-cobalt hover:text-white'
+              ? "bg-cobalt border-cobalt text-white shadow-pixel-lg scale-105"
+              : "bg-ivory border-ivory text-charcoal hover:bg-cobalt hover:border-cobalt hover:text-white"
           }`}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          onClick={() => window.location.href = `mailto:${YOUR_EMAIL}`}
+          onClick={() =>
+            window.open(
+              `https://mail.google.com/mail/?view=cm&fs=1&to=${YOUR_EMAIL}&su=Project%20Enquiry`,
+              "_blank",
+              "noopener,noreferrer",
+            )
+          }
         >
-          <span className={hovered ? 'animate-spin' : ''}>▶</span>
-          [ START_PROJECT.exe ]
+          <span className={hovered ? "animate-spin" : ""}>▶</span>[
+          START_PROJECT.exe ]
         </motion.button>
         <div className="mt-4 font-mono text-[9px] text-silver">
-          {hovered ? 'ACTIVATING...' : 'CLICK TO RUN'}
+          {hovered ? "ACTIVATING..." : "CLICK TO RUN"}
         </div>
       </div>
     </section>

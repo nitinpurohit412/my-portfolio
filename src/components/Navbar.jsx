@@ -3,9 +3,8 @@ import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "WORK", href: "#work" },
   { label: "ABOUT", href: "#about" },
-  { label: "LAB", href: "#lab" },
+  { label: "WORK", href: "#work" },
   { label: "CONTACT", href: "#contact" },
 ];
 
@@ -30,7 +29,7 @@ export default function Navbar() {
           <span className="font-display font-extrabold text-lg md:text-xl tracking-super-tight text-charcoal">
             NITIN<span className="text-cobalt">.</span>OS
           </span>
-          <span className="hidden sm:inline-block text-[10px] font-mono text-gray-muted">v1.0.0</span>
+          <span className="hidden sm:inline-block text-[10px] font-mono text-gray-muted">v1.0.1</span>
         </a>
 
         <div className="hidden md:flex items-center gap-8">
