@@ -42,6 +42,14 @@ export const PROJECTS = [
     description:
       "A role-based access control (RBAC) system for managing model access. Features Admin, Manager, and User roles, user management, model creation, permission management, and secure API-level authorization.",
     color: "#2563EB",
+
+    images: [
+      "/projects/modelvault-1.png",
+      "/projects/modelvault-2.png",
+      "/projects/modelvault-3.png",
+      "/projects/modelvault-4.png",
+    ],
+
     github: "https://github.com/nitinpurohit412/ModelVault",
     // live: "https://move-theory.vercel.app/",
   },
@@ -55,6 +63,13 @@ export const PROJECTS = [
     description:
       "A modern chess opening trainer designed to help players study, practice, and master openings. Features an interactive chessboard, opening library, custom variations, move explanations, and progress tracking.",
     color: "#10B981",
+    images: [
+      "/projects/movetheory-1.png",
+      "/projects/movetheory-5.png",
+      "/projects/movetheory-3.png",
+      "/projects/movetheory-4.png",
+      "/projects/movetheory-2.png",
+    ],
     github: "https://github.com/nitinpurohit412/Move-Theory",
     live: "https://move-theory.vercel.app/",
   },

@@ -1,9 +1,11 @@
 
-import { useEffect } from "react";
-import { motion } from "framer-motion";
-import { X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ProjectWindow({ project, onClose }) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
   useEffect(() => {
     const handleEsc = (e) => e.key === "Escape" && onClose();
 
@@ -15,6 +17,30 @@ export default function ProjectWindow({ project, onClose }) {
       document.body.style.overflow = "auto";
     };
   }, [onClose]);
+
+  useEffect(() => {
+    setCurrentImageIndex(0);
+  }, [project.id]);
+
+  const previewImages = project.images?.length
+    ? project.images
+    : project.image
+      ? [project.image]
+      : [];
+
+  const showMultipleImages = previewImages.length > 1;
+
+  const previousImage = () => {
+    setCurrentImageIndex((current) =>
+      current === 0 ? previewImages.length - 1 : current - 1
+    );
+  };
+
+  const nextImage = () => {
+    setCurrentImageIndex((current) =>
+      (current + 1) % previewImages.length
+    );
+  };
 
   return (
     <motion.div
@@ -56,6 +82,7 @@ export default function ProjectWindow({ project, onClose }) {
         </div>
 
         <div className="p-6 md:p-8">
+
           {/* Project Header */}
           <div className="flex items-start justify-between mb-6">
             <div>
@@ -73,17 +100,69 @@ export default function ProjectWindow({ project, onClose }) {
             </span>
           </div>
 
-          {/* Project Preview */}
-          <div
-            className="border border-charcoal h-48 md:h-64 bg-silver/30 mb-6 flex items-center justify-center relative overflow-hidden"
-            style={{ backgroundColor: project.color + "15" }}
-          >
-            <span className="font-display font-extrabold text-6xl md:text-8xl text-charcoal/30 select-none">
-              {project.name}
-            </span>
+          {/* Project Image Gallery */}
+          <div className="mb-6">
+            <div
+              className="border border-charcoal h-48 md:h-64 bg-silver/30 relative overflow-hidden"
+              style={{ backgroundColor: project.color + "15" }}
+            >
+              {previewImages.length > 0 ? (
+                <>
+                  {/* Current Image */}
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={previewImages[currentImageIndex]}
+                      src={previewImages[currentImageIndex]}
+                      alt={`${project.name} screenshot ${currentImageIndex + 1}`}
+                      className="absolute inset-0 w-full h-full object-contain"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      draggable="false"
+                    />
+                  </AnimatePresence>
 
-            <div className="absolute bottom-3 right-3 font-mono text-[9px] text-gray-muted">
-              PREVIEW_RENDER
+                  {/* Previous Button */}
+                  {showMultipleImages && (
+                    <>
+                      <button
+                        onClick={previousImage}
+                        aria-label="Previous screenshot"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full bg-charcoal/35 text-white backdrop-blur-sm hover:bg-charcoal/65 transition-all duration-200"
+                      >
+                        <ChevronLeft size={20} />
+                      </button>
+
+                      {/* Next Button */}
+                      <button
+                        onClick={nextImage}
+                        aria-label="Next screenshot"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full bg-charcoal/35 text-white backdrop-blur-sm hover:bg-charcoal/65 transition-all duration-200"
+                      >
+                        <ChevronRight size={20} />
+                      </button>
+
+                      {/* Image Counter */}
+                      <div className="absolute bottom-3 right-3 bg-charcoal/45 text-white backdrop-blur-sm px-2.5 py-1 rounded-full font-mono text-[9px]">
+                        {String(currentImageIndex + 1).padStart(2, "0")}
+                        {" / "}
+                        {String(previewImages.length).padStart(2, "0")}
+                      </div>
+                    </>
+                  )}
+                </>
+              ) : (
+                <div className="h-full flex items-center justify-center relative">
+                  <span className="font-display font-extrabold text-6xl md:text-8xl text-charcoal/30 select-none">
+                    {project.name}
+                  </span>
+
+                  <div className="absolute bottom-3 right-3 font-mono text-[9px] text-gray-muted">
+                    PREVIEW_RENDER
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
